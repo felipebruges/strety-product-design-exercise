@@ -4,6 +4,7 @@ module Posts
 
     def create
       @bookmark = @post.bookmarks.create!
+      @bookmarks = Bookmark.includes(:bookmarkable).ordered
 
       respond_to do |format|
         format.turbo_stream
@@ -13,6 +14,7 @@ module Posts
 
     def destroy
       @post.bookmarks.destroy_all
+      @bookmarks = Bookmark.includes(:bookmarkable).ordered
 
       respond_to do |format|
         format.turbo_stream

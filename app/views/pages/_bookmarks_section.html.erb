@@ -1,0 +1,19 @@
+<div id="bookmarks_section">
+  <% if bookmarks.any? %>
+    <h5 class="mt-5 mb-3 text-muted fw-semibold">Bookmarks</h5>
+
+    <ul class="list-unstyled mb-4">
+      <% bookmarks.each do |bookmark| %>
+        <li class="py-2 d-flex align-items-center">
+          <%= button_to post_bookmark_path(bookmark.bookmarkable), method: :delete, class: "btn btn-link text-warning p-0 me-2 bookmark-remove-btn", title: "Remove bookmark" do %>
+            <i class="bi bi-bookmark-fill bookmark-icon-default"></i>
+            <i class="bi bi-trash-fill bookmark-icon-hover"></i>
+          <% end %>
+          <span class="text-muted"><em><%= bookmark.name %></em></span>
+          <span class="text-muted mx-1">&mdash;</span>
+          <%= link_to bookmark.bookmarkable.title, bookmark.bookmarkable, class: "text-decoration-none" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

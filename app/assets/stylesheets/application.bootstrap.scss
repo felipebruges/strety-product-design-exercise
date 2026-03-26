@@ -12,3 +12,12 @@ html {
 body {
   background-color: transparent;
 }
+
+.bookmark-remove-btn {
+  .bookmark-icon-hover { display: none; }
+
+  &:hover {
+    .bookmark-icon-default { display: none; }
+    .bookmark-icon-hover { display: inline; }
+  }
+}
