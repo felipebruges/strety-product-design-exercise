@@ -29,3 +29,18 @@
     </div>
   <% end %>
 </div>
+
+<% if @bookmarks.any? %>
+  <h5 class="mt-5 mb-3 text-muted fw-semibold">Bookmarks</h5>
+
+  <ul class="list-unstyled mb-4">
+    <% @bookmarks.each do |bookmark| %>
+      <li class="py-2">
+        <i class="bi bi-bookmark-fill text-warning me-2"></i>
+        <span class="text-muted"><em><%= bookmark.name %></em></span>
+        <span class="text-muted mx-1">&mdash;</span>
+        <%= link_to bookmark.bookmarkable.title, bookmark.bookmarkable, class: "text-decoration-none" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
