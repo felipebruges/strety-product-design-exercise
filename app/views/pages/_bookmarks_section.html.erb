@@ -3,7 +3,11 @@
     <h5 class="mt-5 mb-3 text-muted fw-semibold">Bookmarks</h5>
 
     <%= turbo_frame_tag "bookmarks_list" do %>
-      <ul class="list-unstyled mb-4">
+      <ul class="list-unstyled mb-4"
+          data-controller="sortable"
+          data-sortable-resource-name-value="bookmark"
+          data-sortable-handle-value=".sortable-handle"
+          data-sortable-animation-value="150">
         <% bookmarks.each do |bookmark| %>
           <%= render "pages/bookmark_item", bookmark: bookmark, editing: (defined?(editing_bookmark) && editing_bookmark == bookmark) %>
         <% end %>

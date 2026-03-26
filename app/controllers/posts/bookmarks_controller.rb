@@ -3,6 +3,7 @@ module Posts
     before_action :set_post
 
     def create
+      Bookmark.update_all("position = position + 1")
       @bookmark = @post.bookmarks.create!
       @bookmarks = Bookmark.includes(:bookmarkable).ordered
 
@@ -29,6 +30,13 @@ module Posts
 
     def update
       @bookmark = @post.bookmarks.first!
+
+      if bookmark_params[:position].present? && bookmark_params[:name].blank?
+        @bookmark.update!(position: bookmark_params[:position])
+        head :no_content
+        return
+      end
+
       name = bookmark_params[:name].strip
 
       if name == "Untitled" || !@bookmark.update(name: name)
@@ -52,7 +60,7 @@ module Posts
     end
 
     def bookmark_params
-      params.require(:bookmark).permit(:name)
+      params.require(:bookmark).permit(:name, :position)
     end
   end
 end

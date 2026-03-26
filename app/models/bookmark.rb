@@ -3,5 +3,5 @@ class Bookmark < ApplicationRecord
 
   validates :name, presence: true, length: { maximum: 50 }
 
-  scope :ordered, -> { order(:position, created_at: :desc) }
+  scope :ordered, -> { order(:position) }
 end

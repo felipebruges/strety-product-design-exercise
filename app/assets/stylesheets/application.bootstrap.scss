@@ -21,3 +21,15 @@ body {
     .bookmark-icon-hover { display: inline; }
   }
 }
+
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+.sortable-handle {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
