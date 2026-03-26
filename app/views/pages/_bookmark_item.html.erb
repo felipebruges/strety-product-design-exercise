@@ -1,0 +1,20 @@
+<li class="py-2 d-flex align-items-center" data-sortable-update-url="<%= post_bookmark_path(bookmark.bookmarkable) %>">
+  <span class="sortable-handle me-1 text-muted"><i class="bi bi-list"></i></span>
+  <%= button_to post_bookmark_path(bookmark.bookmarkable), method: :delete, class: "btn btn-link text-warning p-0 me-2 bookmark-remove-btn", title: "Remove bookmark" do %>
+    <i class="bi bi-bookmark-fill bookmark-icon-default"></i>
+    <i class="bi bi-trash-fill bookmark-icon-hover"></i>
+  <% end %>
+  <% if editing %>
+    <%= form_with model: bookmark, url: post_bookmark_path(bookmark.bookmarkable), method: :patch, class: "d-inline-flex align-items-center gap-1" do |f| %>
+      <%= f.text_field :name, class: "form-control form-control-sm", style: "width: 150px;", autofocus: true %>
+      <%= f.submit "Save", class: "btn btn-sm btn-primary" %>
+      <%= link_to "Cancel", root_path, class: "btn btn-sm btn-outline-secondary", data: { turbo_frame: "bookmarks_list" } %>
+    <% end %>
+  <% else %>
+    <%= link_to edit_post_bookmark_path(bookmark.bookmarkable), class: "text-muted text-decoration-none", data: { turbo_frame: "bookmarks_list" } do %>
+      <small><%= bookmark.name %></small>
+    <% end %>
+  <% end %>
+  <span class="text-muted mx-1">&mdash;</span>
+  <%= link_to bookmark.bookmarkable.title, bookmark.bookmarkable, class: "text-decoration-none", data: { turbo_frame: "_top" } %>
+</li>

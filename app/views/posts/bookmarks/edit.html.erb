@@ -1,0 +1,7 @@
+<%= turbo_frame_tag "bookmarks_list" do %>
+  <ul class="list-unstyled mb-4">
+    <% @bookmarks.each do |bookmark| %>
+      <%= render "pages/bookmark_item", bookmark: bookmark, editing: (bookmark == @bookmark) %>
+    <% end %>
+  </ul>
+<% end %>
